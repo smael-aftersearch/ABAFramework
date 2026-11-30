@@ -1,6 +1,38 @@
-# ABA Framework — .NET 10 generic API quick start
+# ABA Framework — Adaptive Business Architecture for .NET 10
 
-**Verified technical baseline (2026-11-13):** [all eight GitHub Actions jobs passed](https://github.com/smael-aftersearch/ABAFramework/actions/runs/43323597289) on commit `dd77a1c1b0f2`. A fresh generic API passed **99 API xUnit tests**, **26 real PostgreSQL/SQL Server/Redis/Wolverine integration tests**, **7 provider-native recovery/safety cases** and **8 real SIGKILL crash drills** covering pre-commit rollback, persisted schedule recovery and pre-consumer-ACK redelivery with one idempotent technical effect. Separately signed audit checkpoint tests, Keycloak OIDC/JWKS, NuGet vulnerability/SPDX audits, Trivy runtime image scanning and signed Sigstore/SLSA NuGet provenance also passed. **This does not certify real business Outbox atomicity, external side-effect exactly-once, immutable Production audit custody or deployment readiness.**
+[![Verify ABA Framework and Generic API](https://github.com/smael-aftersearch/ABAFramework/actions/workflows/verify.yml/badge.svg)](https://github.com/smael-aftersearch/ABAFramework/actions/workflows/verify.yml)
+
+ABA Framework is a domain-neutral .NET 10 API starter and modular-monolith architecture framework. It combines explicit business-context ownership, versioned Contracts, technical infrastructure adapters, executable architecture governance and agent-guided engineering workflows. The optional Academy example is not required for a new product.
+
+**Preview version:** `0.3.0-preview.2` (NuGet template package built and installed in CI). **Public NuGet publication and a repository-wide open-source license have not yet been established.** See [release readiness and licensing decisions](docs/RELEASE-READINESS.md).
+
+## Start here
+
+- [Quick start from source](#quick-start-from-source) — generate a new domain-neutral API with .NET 10.
+- [Template guide](templates/aba-api/README.md) — configuration, tests and optional infrastructure.
+- [Architecture](docs/architecture.md) and [agent instructions](AGENTS.md) — explicit ownership and versioned public Contracts.
+- [Implementation matrix and roadmap](docs/IMPLEMENTATION-STATUS.md) — source-backed status, priorities and acceptance criteria.
+- [Contributing](CONTRIBUTING.md), [Security policy](SECURITY.md), and [Preview release notes](docs/releases/0.3.0-preview.2.md).
+
+## Release and development dashboard
+
+Evidence reviewed 2026-11-30 for the 2026-11-13 main commit [`f63b063`](https://github.com/smael-aftersearch/ABAFramework/commit/f63b063f1b0a576d0e073ce805432f5890aec0cb). This is a dated baseline, not a certification of later commits or a deployment.
+
+| Area | Verified result or scope |
+| --- | --- |
+| Generic .NET 10 API and template | [CI succeeded](https://github.com/smael-aftersearch/ABAFramework/actions/runs/43515117109); fresh named API generated, built and exercised over loopback HTTP |
+| Unit tests | 225/225 generated API xUnit tests passed in both source-template and packaged-template checks |
+| CI | 11/11 jobs passed: governance/runtime, template pack/install, real relational/Redis integrations, Keycloak, Redis restart, OTel, container startup/security, supply-chain audit, secret scan and template provenance |
+| Capability catalog | 55 tracked: 36 implemented, 11 partial, 8 not started ([details](docs/IMPLEMENTATION-STATUS.md)) |
+| Package | CI artifact `aba-dotnet-template-nupkg`; not a verified public registry release |
+| License | Explicit license selection and rights review pending |
+| Production readiness | Not certified; product ownership, real deployment controls and remaining catalog gates must be resolved |
+
+**Roadmap:** establish clear distribution rights and release metadata; verify reproducible package delivery; close the catalog's remaining technical gates with evidence; leave product-specific business contracts, security approvals and production decisions to their owners. See [release readiness](docs/RELEASE-READINESS.md) for the next release steps.
+
+## Quick start from source
+
+**Earlier technical baseline (2026-11-13):** [all eight GitHub Actions jobs passed](https://github.com/smael-aftersearch/ABAFramework/actions/runs/43323597289) on commit `dd77a1c1b0f2`. A fresh generic API passed **99 API xUnit tests**, **26 real PostgreSQL/SQL Server/Redis/Wolverine integration tests**, **7 provider-native recovery/safety cases** and **8 real SIGKILL crash drills** covering pre-commit rollback, persisted schedule recovery and pre-consumer-ACK redelivery with one idempotent technical effect. Separately signed audit checkpoint tests, Keycloak OIDC/JWKS, NuGet vulnerability/SPDX audits, Trivy runtime image scanning and signed Sigstore/SLSA NuGet provenance also passed. **This does not certify real business Outbox atomicity, external side-effect exactly-once, immutable Production audit custody or deployment readiness.**
 
 
 **Start here if you want a new, ordinary API.** The domain-neutral `aba-api` template is the primary deliverable. You do **not** need the Academy enrollment/payment example to create your product.
@@ -20,7 +52,9 @@ The generated project has no Academy or business examples. It includes a version
 
 **CI verification:** `bash scripts/verify-starter.sh` installs the template, generates a fresh named solution, runs restore/build/xUnit and checks the real local HTTP host. The original Academy sample remains an **optional reference only**, not the base API.
 
-## Ten-run hourly delivery tracker (started 2026-11-13)
+## Historical engineering delivery log (started 2026-11-13)
+
+The following execution notes are historical snapshots, not the current capability catalog. Use the dashboard and generated implementation matrix for the latest reviewed state. Preserve prior results and limitations for traceability.
 
 The [hourly delivery control issue](https://github.com/smael-aftersearch/ABAFramework/issues/6) tracks **23 remaining generic-template capabilities** from [the authoritative status catalog](docs/implementation-status.json). The initial reviewed baseline is **31 implemented, 10 partial, 13 not started** out of 54. A partial feature is **not** counted as completed. Each queue has a maximum of ten executions (one immediate run and nine scheduled hourly runs); missed or blocked production gates are reported, not auto-declared complete.
 
