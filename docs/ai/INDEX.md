@@ -5,6 +5,8 @@ This is the **navigation map** for humans and coding agents. **For any new custo
 
 ## Sources of truth (use at different levels)
 
+For repository contribution and security-reporting procedures, see [CONTRIBUTING.md](../../CONTRIBUTING.md) and [SECURITY.md](../../SECURITY.md). Public distribution readiness, licensing and release operator checks are tracked in [RELEASE-READINESS.md](../RELEASE-READINESS.md). These do not replace the machine-readable capability catalog or business ownership rules.
+
 | Source | Purpose | When to read |
 | --- | --- | --- |
 | `AGENTS.md` | Mandatory repository-level do/don't and verification | Every coding session in a supported agent |
